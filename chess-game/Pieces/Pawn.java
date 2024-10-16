@@ -23,6 +23,15 @@ public class Pawn extends Piece {
     public List<String> possibleMoves() {
         List<String> possibleMoves = new ArrayList<>();
         // Add logic for pawn movement here
+        // if pawn is at starting position
+        //  move two squares forward
+        // else move one square forward
+        // captures if opposite color piece is diagonally front left, front right
+        possibleMoves[0] = "Stay in place";
+        possibleMoves[1] = "Move forward two squares";
+        possibleMoves[2] = "Move forward one squares";
+        possibleMoves[3] = "Capture opponent at diagonal left";
+        possibleMoves[4] = "Capture opponent at diagonal right";
         return possibleMoves;
     }
 
