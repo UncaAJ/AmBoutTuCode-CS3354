@@ -21,6 +21,18 @@ public class King extends Piece {
     public List<String> possibleMoves() {
         List<String> possibleMoves = new ArrayList<>();
         // Add logic for king movement here
+        // can move only one space per turn in any direction
+        // captures if opposite color piece is in path of movement
+        // if captured, game is over
+        possibleMoves[0] = "Stay in place";
+        possibleMoves[1] = "Move one place left";
+        possibleMoves[2] = "Move one place forward left";
+        possibleMoves[3] = "Move one place forward";
+        possibleMoves[4] = "Move one place forward right";
+        possibleMoves[5] = "Move one place right";
+        possibleMoves[6] = "Move one place backward right";
+        possibleMoves[7] = "Move one place backward";
+        possibleMoves[8] = "Move one place backward left";
         return possibleMoves;
     }
 
