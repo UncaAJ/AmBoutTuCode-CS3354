@@ -19,6 +19,12 @@ public class Bishop extends Piece {
     }
 
     @Override
+    public String getSymbol() {
+        return this.color.equals("white") ? "wb" : "bb"; 
+        // 'b' for bishop
+    }
+
+    @Override
     public List<String> possibleMoves() {
         List<String> possibleMoves = new ArrayList<>();
         // Add logic for bishop movement here
