@@ -47,4 +47,12 @@ public abstract class Piece {
      */
     public abstract List<String> possibleMoves();
 
+
+    /**
+     * Abstract method to retrieve the symbol representing the piece.
+     *
+     * @return a string symbol indicating the type and color of the piece
+     */
+    public abstract String getSymbol();
+
 }
