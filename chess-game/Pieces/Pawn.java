@@ -19,6 +19,12 @@ public class Pawn extends Piece {
         super(color, position);
     }
 
+     @Override
+        public String getSymbol() {
+            return this.color.equals("white") ? "wp" : "bp";
+            // 'p' for pawn
+        }
+
     @Override
     public List<String> possibleMoves() {
         List<String> possibleMoves = new ArrayList<>();
