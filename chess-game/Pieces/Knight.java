@@ -19,6 +19,12 @@ public class Knight extends Piece {
     }
 
     @Override
+        public String getSymbol() {
+            return this.color.equals("white") ? "wn" : "bn"; 
+            // Using "n" for knight
+        }
+
+    @Override
     public List<String> possibleMoves() {
         List<String> possibleMoves = new ArrayList<>();
         // Add logic for knight movement here
