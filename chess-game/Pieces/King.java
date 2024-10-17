@@ -18,6 +18,12 @@ public class King extends Piece {
     }
 
     @Override
+    public String getSymbol() {
+        return this.color.equals("white") ? "wk" : "bk"; 
+        // 'k' for king
+    }
+
+    @Override
     public List<String> possibleMoves() {
         List<String> possibleMoves = new ArrayList<>();
         // Add logic for king movement here
