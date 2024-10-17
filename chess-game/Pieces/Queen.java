@@ -19,6 +19,12 @@ public class Queen extends Piece {
     }
 
     @Override
+    public String getSymbol() {
+        return this.color.equals("white") ? "wq" : "bq"; 
+        // 'q' for queen
+    }
+
+    @Override
     public List<String> possibleMoves() {
         List<String> possibleMoves = new ArrayList<>();
         // Add logic for queen movement here
