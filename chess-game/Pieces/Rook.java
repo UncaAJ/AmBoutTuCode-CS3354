@@ -19,6 +19,12 @@ public class Rook extends Piece {
     }
 
     @Override
+    public String getSymbol() {
+        return this.color.equals("white") ? "wr" : "br"; 
+        // 'r' for rook
+    }
+
+    @Override
     public List<String> possibleMoves() {
         List<String> moves = new ArrayList<>();
         // Add logic for rook movement here
