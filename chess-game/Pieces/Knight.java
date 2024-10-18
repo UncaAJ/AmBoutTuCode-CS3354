@@ -33,23 +33,23 @@ public class Knight extends Piece {
         // move one square forward or backward and two squares to the left or right
         // move one square to the left or right and one square forward or backward
         // captures if opposite color piece is at the final square of knight's movement
-        possibleMoves[0] = "Stay in place";
-        possibleMoves[1] = "Move two squares forward, one square left";
-        possibleMoves[2] = "Move two squares forward, one square right";
-        possibleMoves[3] = "Move two squares backward, one square left";
-        possibleMoves[4] = "Move two squares backward, one square right";
-        possibleMoves[5] = "Move two squares left, one square forward";
-        possibleMoves[6] = "Move two squares left, one square backward";
-        possibleMoves[7] = "Move two squares right, one square forward";
-        possibleMoves[8] = "Move two squares right, one square backward";
-        possibleMoves[9] = "Move one squares forward, two square left";
-        possibleMoves[10] = "Move one squares forward, two square right";
-        possibleMoves[11] = "Move one squares backward, two square left";
-        possibleMoves[12] = "Move one squares backward, two square right";
-        possibleMoves[13] = "Move one squares left, two square forward";
-        possibleMoves[14] = "Move one squares left, two square backward";
-        possibleMoves[15] = "Move one squares right, two square forward";
-        possibleMoves[16] = "Move one squares right, two square backward";
+        possibleMoves.add("Stay in place");
+        possibleMoves.add("Move two squares forward, one square left");
+        possibleMoves.add("Move two squares forward, one square right");
+        possibleMoves.add("Move two squares backward, one square left");
+        possibleMoves.add("Move two squares backward, one square right");
+        possibleMoves.add("Move two squares left, one square forward");
+        possibleMoves.add("Move two squares left, one square backward");
+        possibleMoves.add("Move two squares right, one square forward");
+        possibleMoves.add("Move two squares right, one square backward");
+        possibleMoves.add("Move one squares forward, two square left");
+        possibleMoves.add("Move one squares forward, two square right");
+        possibleMoves.add("Move one squares backward, two square left");
+        possibleMoves.add("Move one squares backward, two square right");
+        possibleMoves.add("Move one squares left, two square forward");
+        possibleMoves.add("Move one squares left, two square backward");
+        possibleMoves.add("Move one squares right, two square forward");
+        possibleMoves.add("Move one squares right, two square backward");
         return possibleMoves;
     }
 
