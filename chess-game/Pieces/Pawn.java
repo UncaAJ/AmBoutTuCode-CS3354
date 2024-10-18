@@ -33,11 +33,11 @@ public class Pawn extends Piece {
         //  move two squares forward
         // else move one square forward
         // captures if opposite color piece is diagonally front left, front right
-        possibleMoves[0] = "Stay in place";
-        possibleMoves[1] = "Move forward two squares";
-        possibleMoves[2] = "Move forward one squares";
-        possibleMoves[3] = "Capture opponent at diagonal left";
-        possibleMoves[4] = "Capture opponent at diagonal right";
+        possibleMoves.add("Stay in place");
+        possibleMoves.add("Move forward two squares");
+        possibleMoves.add("Move forward one squares");
+        possibleMoves.add("Capture opponent at diagonal left");
+        possibleMoves.add("Capture opponent at diagonal right");
         return possibleMoves;
     }
 
