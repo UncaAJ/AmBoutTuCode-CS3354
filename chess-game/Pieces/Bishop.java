@@ -53,13 +53,6 @@ public class Bishop extends Piece {
 
                 possibleMoves.add(convertToPosition(col, row)); // Add the position
 
-                // Assuming the opponent's pieces are represented in a way that we can check
-                // If there's an opponent's piece here, we can capture, but we stop moving
-                // Uncomment and modify below if you have a method to check for pieces
-                // if (isOpponentPiece(col, row)) {
-                //     possibleMoves.add(convertToPosition(col, row)); // Add capture position
-                //     break; // Stop moving in this direction after capturing
-                // }
             }
         }
 
