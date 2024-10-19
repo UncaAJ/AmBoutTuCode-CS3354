@@ -14,7 +14,7 @@ public abstract class Piece {
     /**
      * Constructs a Piece with the specified color and position.
      *
-     * @param color the color of the piece
+     * @param color    the color of the piece
      * @param position the initial position of the piece
      */
     public Piece(String color, String position) {
@@ -55,4 +55,15 @@ public abstract class Piece {
      */
     public abstract String getSymbol();
 
+    public int getRow() {
+        return 8 - Character.getNumericValue(position.charAt(1)); // Convert to row index
+    }
+
+    public int getCol() {
+        return position.charAt(0) - 'A'; // Convert to column index
+    }
+
+    public void setPosition(String newPosition) {
+        this.position = newPosition; // Update the position of the piece
+    }
 }
