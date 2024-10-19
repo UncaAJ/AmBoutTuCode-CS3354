@@ -19,38 +19,71 @@ public class Knight extends Piece {
     }
 
     @Override
-        public String getSymbol() {
-            return this.color.equals("white") ? "wn" : "bn"; 
-            // Using "n" for knight
-        }
+    public String getSymbol() {
+        return this.color.equals("white") ? "wn" : "bn";
+        // Using "n" for knight
+    }
 
     @Override
     public List<String> possibleMoves() {
         List<String> possibleMoves = new ArrayList<>();
-        // Add logic for knight movement here
-        // move two squares forward or backward and one square to the left or right
-        // move two squares to the left or right and one square forward or backward
-        // move one square forward or backward and two squares to the left or right
-        // move one square to the left or right and one square forward or backward
-        // captures if opposite color piece is at the final square of knight's movement
-        possibleMoves.add("Stay in place");
-        possibleMoves.add("Move two squares forward, one square left");
-        possibleMoves.add("Move two squares forward, one square right");
-        possibleMoves.add("Move two squares backward, one square left");
-        possibleMoves.add("Move two squares backward, one square right");
-        possibleMoves.add("Move two squares left, one square forward");
-        possibleMoves.add("Move two squares left, one square backward");
-        possibleMoves.add("Move two squares right, one square forward");
-        possibleMoves.add("Move two squares right, one square backward");
-        possibleMoves.add("Move one squares forward, two square left");
-        possibleMoves.add("Move one squares forward, two square right");
-        possibleMoves.add("Move one squares backward, two square left");
-        possibleMoves.add("Move one squares backward, two square right");
-        possibleMoves.add("Move one squares left, two square forward");
-        possibleMoves.add("Move one squares left, two square backward");
-        possibleMoves.add("Move one squares right, two square forward");
-        possibleMoves.add("Move one squares right, two square backward");
+        // Calculate the potential moves based on the knight's unique movement pattern
+
+        // Current position converted to coordinates (for simplicity in calculations)
+        int[] currentPos = positionToCoordinates(this.position);
+
+        // Possible moves as (dx, dy) pairs
+        int[][] moves = {
+                {2, 1}, {2, -1}, {-2, 1}, {-2, -1}, // Two squares up/down and one left/right
+                {1, 2}, {1, -2}, {-1, 2}, {-1, -2}  // One square up/down and two left/right
+        };
+
+        for (int[] move : moves) {
+            int newX = currentPos[0] + move[0];
+            int newY = currentPos[1] + move[1];
+
+            // Check if the new position is within board limits
+            if (isValidPosition(newX, newY)) {
+                possibleMoves.add(coordinatesToPosition(newX, newY));
+            }
+        }
+
         return possibleMoves;
     }
 
+    /**
+     * Converts position (e.g., "E4") to board coordinates (e.g., {4, 3}).
+     *
+     * @param position The position as a string
+     * @return An array containing the coordinates
+     */
+    private int[] positionToCoordinates(String position) {
+        int x = position.charAt(0) - 'A'; // Convert column letter to index (A=0, B=1, ...)
+        int y = Character.getNumericValue(position.charAt(1)) - 1; // Convert row number to index (1=0, 2=1, ...)
+        return new int[]{x, y};
+    }
+
+    /**
+     * Converts board coordinates (e.g., {4, 3}) to position (e.g., "E4").
+     *
+     * @param x The x-coordinate (column)
+     * @param y The y-coordinate (row)
+     * @return The position as a string
+     */
+    private String coordinatesToPosition(int x, int y) {
+        char column = (char) (x + 'A'); // Convert index back to letter
+        int row = y + 1; // Convert index back to number
+        return "" + column + row; // Return the position as a string
+    }
+
+    /**
+     * Validates if the new position is within the board limits.
+     *
+     * @param x The x-coordinate
+     * @param y The y-coordinate
+     * @return true if valid, false otherwise
+     */
+    private boolean isValidPosition(int x, int y) {
+        return x >= 0 && x < 8 && y >= 0 && y < 8; // Ensure within board limits
+    }
 }
