@@ -2,11 +2,11 @@ package Pieces;
 
 import java.util.ArrayList;
 import java.util.List;
+
 /**
  * Represents a Bishop chess piece.
  * A bishop can move any number of squares diagonally.
  */
-
 public class Bishop extends Piece {
     /**
      * Constructs a Bishop with the specified color and position.
@@ -15,50 +15,61 @@ public class Bishop extends Piece {
      * @param position the initial position of the bishop
      */
     public Bishop(String color, String position) {
-        super(color,position);
+        super(color, position);
     }
 
     @Override
     public String getSymbol() {
-        return this.color.equals("white") ? "wb" : "bb"; 
+        return this.color.equals("white") ? "wb" : "bb";
         // 'b' for bishop
     }
 
     @Override
     public List<String> possibleMoves() {
         List<String> possibleMoves = new ArrayList<>();
-        // Add logic for bishop movement here
-        // moves as many spaces as possible in diagonal directions (front left, front right, behind left, behind right)
-        // captures if opposite color piece is in path of movement
-        possibleMoves.add("Stay in place");
-        possibleMoves.add("Move one square forward left");
-        possibleMoves.add("Move two squares forward left");
-        possibleMoves.add("Move three squares forward left");
-        possibleMoves.add("Move four squares forward left");
-        possibleMoves.add("Move five squares forward left");
-        possibleMoves.add("Move six squares forward left");
-        possibleMoves.add("Move seven squares forward left");
-        possibleMoves.add("Move one square backward left");
-        possibleMoves.add("Move two squares backward left");
-        possibleMoves.add("Move three squares backward left");
-        possibleMoves.add("Move four squares backward left");
-        possibleMoves.add("Move five squares backward left");
-        possibleMoves.add("Move six squares backward left");
-        possibleMoves.add("Move seven squares backward left");
-        possibleMoves.add("Move one square forward right");
-        possibleMoves.add("Move two squares forward right");
-        possibleMoves.add("Move three squares forward right");
-        possibleMoves.add("Move four squares forward right");
-        possibleMoves.add("Move five squares forward right");
-        possibleMoves.add("Move six squares forward right");
-        possibleMoves.add("Move seven squares forward right");
-        possibleMoves.add("Move one square backward right");
-        possibleMoves.add("Move two squares backward right");
-        possibleMoves.add("Move three squares backward right");
-        possibleMoves.add("Move four squares backward right");
-        possibleMoves.add("Move five squares backward right");
-        possibleMoves.add("Move six squares backward right");
-        possibleMoves.add("Move seven squares backward right");
+        int currentRow = getRow();
+        int currentCol = getCol();
+
+        // Diagonal movements
+        int[][] directions = {
+                {-1, -1}, // Up-Left
+                {-1, 1},  // Up-Right
+                {1, -1},  // Down-Left
+                {1, 1}    // Down-Right
+        };
+
+        for (int[] dir : directions) {
+            int row = currentRow;
+            int col = currentCol;
+
+            while (true) {
+                row += dir[0];
+                col += dir[1];
+
+                // Check bounds
+                if (row < 0 || row >= 8 || col < 0 || col >= 8) {
+                    break; // Exit if out of bounds
+                }
+
+                possibleMoves.add(convertToPosition(col, row)); // Add the position
+
+                // Assuming the opponent's pieces are represented in a way that we can check
+                // If there's an opponent's piece here, we can capture, but we stop moving
+                // Uncomment and modify below if you have a method to check for pieces
+                // if (isOpponentPiece(col, row)) {
+                //     possibleMoves.add(convertToPosition(col, row)); // Add capture position
+                //     break; // Stop moving in this direction after capturing
+                // }
+            }
+        }
+
         return possibleMoves;
+    }
+
+    // Helper method to convert column and row indices to chess notation
+    private String convertToPosition(int col, int row) {
+        char file = (char) ('A' + col); // Convert column index to letter (A-H)
+        int rank = 8 - row; // Convert row index to rank (1-8)
+        return "" + file + rank; // Return the position in chess notation (e.g., "E4")
     }
 }
