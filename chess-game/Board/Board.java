@@ -99,8 +99,38 @@ public class Board {
      * @return true if the move is valid, false otherwise
      */
     public boolean movePieces(Piece piece, String newPosition) {
-        //pending logic may need to change based on another error....
-        return false;
+        int[] targetIndices = positionToIndices(newPosition);
+        int targetRow = targetIndices[0];
+        int targetCol = targetIndices[1];
+
+        // Validate if the move is within bounds
+        if (targetRow < 0 || targetRow >= 8 || targetCol < 0 || targetCol >= 8) {
+            return false; // Out of bounds
+        }
+
+        // Check if the target square is occupied by the same color
+        Piece targetPiece = board[targetRow][targetCol];
+        if (targetPiece != null && targetPiece.getColor().equals(piece.getColor())) {
+            return false; // Cannot move to a square occupied by own piece
+        }
+
+        // Check if the piece can move to the target position
+        if (!piece.possibleMoves().contains(newPosition)) {
+            return false; // Invalid move for the piece
+        }
+
+        // Move the piece
+        board[targetRow][targetCol] = piece; // Move piece to target position
+        board[piece.getRow()][piece.getCol()] = null; // Clear the original position
+        piece.setPosition(newPosition); // Update the piece's position
+
+        return true; // Move was successful
     }
 
+    // Helper method: convert chess notation to board indices
+    private int[] positionToIndices(String position) {
+        int column = position.charAt(0) - 'A'; // Convert column (A-H) to index (0-7)
+        int row = 8 - Character.getNumericValue(position.charAt(1)); // Convert row (1-8) to index (0-7)
+        return new int[]{row, column}; // Returns {row, column}
+    }
 }
