@@ -27,66 +27,52 @@ public class Queen extends Piece {
     @Override
     public List<String> possibleMoves() {
         List<String> possibleMoves = new ArrayList<>();
-        // Add logic for queen movement here
-        // moves as many spaces as possible in any direction
-        // catpures if opposite color piece is in path of movement
-        possibleMoves.add("Stay in place");
-        possibleMoves.add("Move one square forward left");
-        possibleMoves.add("Move two squares forward left");
-        possibleMoves.add("Move three squares forward left");
-        possibleMoves.add("Move four squares forward left");
-        possibleMoves.add("Move five squares forward left");
-        possibleMoves.add("Move six squares forward left");
-        possibleMoves.add("Move seven squares forward left");
-        possibleMoves.add("Move one square backward left");
-        possibleMoves.add("Move two squares backward left");
-        possibleMoves.add("Move three squares backward left");
-        possibleMoves.add("Move four squares backward left");
-        possibleMoves.add("Move five squares backward left");
-        possibleMoves.add("Move six squares backward left");
-        possibleMoves.add("Move seven squares backward left");
-        possibleMoves.add("Move one square forward right");
-        possibleMoves.add("Move two squares forward right");
-        possibleMoves.add("Move three squares forward right");
-        possibleMoves.add("Move four squares forward right");
-        possibleMoves.add("Move five squares forward right");
-        possibleMoves.add("Move six squares forward right");
-        possibleMoves.add("Move seven squares forward right");
-        possibleMoves.add("Move one square backward right");
-        possibleMoves.add("Move two squares backward right");
-        possibleMoves.add("Move three squares backward right");
-        possibleMoves.add("Move four squares backward right");
-        possibleMoves.add("Move five squares backward right");
-        possibleMoves.add("Move six squares backward right");
-        possibleMoves.add("Move seven squares backward right");
-        possibleMoves.add("Move one square forward");
-        possibleMoves.add("Move two squares forward");
-        possibleMoves.add("Move three squares forward");
-        possibleMoves.add("Move four squares forward");
-        possibleMoves.add("Move five squares forward");
-        possibleMoves.add("Move six squares forward");
-        possibleMoves.add("Move seven squares forward");
-        possibleMoves.add("Move one square backward");
-        possibleMoves.add("Move two squares backward");
-        possibleMoves.add("Move three squares backward");
-        possibleMoves.add("Move four squares backward");
-        possibleMoves.add("Move five squares backward");
-        possibleMoves.add("Move six squares backward");
-        possibleMoves.add("Move seven squares backward");
-        possibleMoves.add("Move one square left");
-        possibleMoves.add("Move two squares left");
-        possibleMoves.add("Move three squares left");
-        possibleMoves.add("Move four squares left");
-        possibleMoves.add("Move five squares left");
-        possibleMoves.add("Move six squares left");
-        possibleMoves.add("Move seven squares left");
-        possibleMoves.add("Move one square right");
-        possibleMoves.add("Move two squares right");
-        possibleMoves.add("Move three squares right");
-        possibleMoves.add("Move four squares right");
-        possibleMoves.add("Move five squares right");
-        possibleMoves.add("Move six squares right");
-        possibleMoves.add("Move seven squares right");
+        int currentRow = getRow();
+        int currentCol = getCol();
+
+        // Directions: right, left, up, down, and the four diagonals
+        int[][] directions = {
+            {1, 0},   // Right
+            {-1, 0},  // Left
+            {0, 1},   // Up
+            {0, -1},  // Down
+            {1, 1},   // Up-right
+            {1, -1},  // Up-left
+            {-1, 1},  // Down-right
+            {-1, -1}  // Down-left
+        };
+
+        // Check all directions
+        for (int[] direction : directions) {
+            int dRow = direction[0];
+            int dCol = direction[1];
+            for (int step = 1; step < 8; step++) { // Move up to 7 squares
+                int newRow = currentRow + dRow * step;
+                int newCol = currentCol + dCol * step;
+
+                // Check if the new position is within bounds
+                if (newRow < 0 || newRow >= 8 || newCol < 0 || newCol >= 8) {
+                    break; // Out of bounds
+                }
+
+                Piece targetPiece = board.getPieceAt(newRow, newCol);
+                if (targetPiece == null) {
+                    // Empty square, add to possible moves
+                    char file = (char) ('A' + newCol); // Convert column index to letter (A-H)
+                    int rank = 8 - newRow; // Convert row index to rank (1-8)
+                    possibleMoves.add("" + file + rank); // Add position in chess notation
+                } else {
+                    // If there is a piece, check for capture opportunity
+                    if (!targetPiece.getColor().equals(this.color)) {
+                        char file = (char) ('A' + newCol); // Convert column index to letter (A-H)
+                        int rank = 8 - newRow; // Convert row index to rank (1-8)
+                        possibleMoves.add("" + file + rank); // Capture position
+                    }
+                    break; // Can't move past pieces
+                }
+            }
+        }
+
         return possibleMoves;
     }
 
