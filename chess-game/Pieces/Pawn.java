@@ -2,63 +2,91 @@ package Pieces;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
-/**
- * Represents a Pawn chess piece.
- * A pawn can move forward one square, or two squares from its starting position.
- */
+import Utils.Position.Position;
+import Board.Board;
+
 public class Pawn extends Piece {
 
-    /**
-     * Constructs a Pawn with the specified color and position.
-     *
-     * @param color the color of the pawn
-     * @param position the initial position of the pawn
-     */
-    public Pawn(String color, String position) {
-        super(color, position);
+    public Pawn(String color, int rowNum, int colNum){
+        this.color = color;
+        this.hasMoved = false;
+        this.position = new Position(rowNum, colNum);
+    }
+
+
+    public List<Position> possibleMoves(Board gameBoard){
+        List<Position> returnArray = new ArrayList<>();
+        Position currentPos = this.position;
+        Position tempPos;
+
+        if(Objects.equals(this.color, "white")){
+            tempPos = currentPos.getPositionBelowCurrent(1); // 1 space ahead
+            if (tempPos.validPosition()){
+                if (gameBoard.getPieceInPosition(tempPos) == null){
+                    returnArray.add(tempPos);
+                }
+            }
+            if (!hasMoved){
+                tempPos =  currentPos.getPositionBelowCurrent(2);
+                if (tempPos.validPosition() && gameBoard.getPieceInPosition(currentPos.getPositionBelowCurrent(1)) == null){ // makes sure pawn can't jump over a piece
+                    if (gameBoard.getPieceInPosition(tempPos) == null){
+                        returnArray.add(tempPos);
+                    }
+                }
+            }
+
+            tempPos = currentPos.getPositionBelowCurrent(1).getPositionLeftOfCurrent(1);
+            if (tempPos.validPosition()){
+                if (gameBoard.getPieceInPosition(tempPos) != null){
+                    if (!Objects.equals(gameBoard.getPieceInPosition(tempPos).getColor(), this.color)){
+                        returnArray.add(tempPos);
+                    }
+                }
+
+            }
+            tempPos = currentPos.getPositionBelowCurrent(1).getPositionRightOfCurrent(1);
+        }
+        else{
+            tempPos = currentPos.getPositionAboveCurrent(1);
+            if (tempPos.validPosition()){
+                if (gameBoard.getPieceInPosition(tempPos) == null){
+                    returnArray.add(tempPos);
+                }
+            }
+            if (!hasMoved){
+                tempPos = currentPos.getPositionAboveCurrent(2);
+                if (tempPos.validPosition() && gameBoard.getPieceInPosition(currentPos.getPositionAboveCurrent(1)) == null){
+                    if (gameBoard.getPieceInPosition(tempPos) == null){
+                        returnArray.add(tempPos);
+                    }
+                }
+            }
+
+            tempPos = currentPos.getPositionAboveCurrent(1).getPositionLeftOfCurrent(1);
+            if (tempPos.validPosition()){
+                if (gameBoard.getPieceInPosition(tempPos) != null){
+                    if (!Objects.equals(gameBoard.getPieceInPosition(tempPos).getColor(), this.color)){
+                        returnArray.add(tempPos);
+                    }
+                }
+            }
+            tempPos = currentPos.getPositionAboveCurrent(1).getPositionRightOfCurrent(1);
+        }
+        if (tempPos.validPosition()){
+            if (gameBoard.getPieceInPosition(tempPos) != null){
+                if (!Objects.equals(gameBoard.getPieceInPosition(tempPos).getColor(), this.color)){
+                    returnArray.add(tempPos);
+                }
+            }
+        }
+
+        return returnArray;
     }
 
     @Override
-    public String getSymbol() {
-        return this.color.equals("white") ? "wp" : "bp";
-        // 'p' for pawn
-    }
-
-    @Override
-    public List<String> possibleMoves() {
-        List<String> possibleMoves = new ArrayList<>();
-        int currentRow = getRow();
-        int currentCol = getCol();
-        int direction = color.equals("white") ? -1 : 1; // Move up for white, down for black
-
-        // Move forward one square
-        if (currentRow + direction >= 0 && currentRow + direction < 8) {
-            possibleMoves.add(convertToPosition(currentCol, currentRow + direction));
-        }
-
-        // Move forward two squares from starting position
-        if ((color.equals("white") && currentRow == 6) || (color.equals("black") && currentRow == 1)) {
-            possibleMoves.add(convertToPosition(currentCol, currentRow + 2 * direction));
-        }
-
-        // Capturing moves
-        if (currentRow + direction >= 0 && currentRow + direction < 8) {
-            if (currentCol - 1 >= 0) {
-                possibleMoves.add(convertToPosition(currentCol - 1, currentRow + direction)); // Capture left
-            }
-            if (currentCol + 1 < 8) {
-                possibleMoves.add(convertToPosition(currentCol + 1, currentRow + direction)); // Capture right
-            }
-        }
-
-        return possibleMoves;
-    }
-
-    // Helper method to convert column and row indices to chess notation
-    private String convertToPosition(int col, int row) {
-        char file = (char) ('A' + col); // Convert column index to letter (A-H)
-        int rank = 8 - row; // Convert row index to rank (1-8)
-        return "" + file + rank; // Return the position in chess notation (e.g., "E4")
+    public String toString(){
+        return color.charAt(0) + "p";
     }
 }

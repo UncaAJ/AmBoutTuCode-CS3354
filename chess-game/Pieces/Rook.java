@@ -2,75 +2,120 @@ package Pieces;
 
 import java.util.ArrayList;
 import java.util.List;
-/**
- * Represents a Rook chess piece.
- * A rook can move any number of squares along a row or column.
- */
+import java.util.Objects;
 
-public class Rook extends Piece {
-    /**
-     * Constructs a Rook with the specified color and position.
-     *
-     * @param color the color of the rook
-     * @param position the initial position of the rook
-     */
-    public Rook(String color,String position) {
-        super(color,position);
+import Board.Board;
+import Utils.Position.Position;
+
+
+public class Rook extends Piece{
+
+    public Rook(String color, int rowNum, int colNum){
+        this.color = color;
+        this.position = new Position(rowNum, colNum);
+        this.hasMoved = false;
     }
 
-    @Override
-    public String getSymbol() {
-        return this.color.equals("white") ? "wr" : "br"; 
-        // 'r' for rook
-    }
+    public List<Position> possibleMoves(Board gameBoard){
+        List<Position> returnArray = new ArrayList<>();
+        Position currentPos = this.position;
+        Position tempPos;
+        boolean reachedBorder = false;
+        boolean reachedFriendly = false;
+        boolean reachedEnemy = false;
+        int numSpaces = 1;
 
-    @Override
-    public List<String> possibleMoves() {
-        List<String> possibleMoves = new ArrayList<>();
-         List<String> possibleMoves = new ArrayList<>();
-        int currentRow = getRow();
-        int currentCol = getCol();
-
-        // Directions: right, left, up, down
-        int[][] directions = {
-            {1, 0},   // Right
-            {-1, 0},  // Left
-            {0, 1},   // Up
-            {0, -1}   // Down
-        };
-
-        // Check all directions
-        for (int[] direction : directions) {
-            int dRow = direction[0];
-            int dCol = direction[1];
-            for (int step = 1; step < 8; step++) { // Move up to 7 squares
-                int newRow = currentRow + dRow * step;
-                int newCol = currentCol + dCol * step;
-
-                // Check if the new position is within bounds
-                if (newRow < 0 || newRow >= 8 || newCol < 0 || newCol >= 8) {
-                    break; // Out of bounds
+        while(!reachedBorder && !reachedFriendly && !reachedEnemy){
+            tempPos = currentPos.getPositionAboveCurrent(numSpaces);
+            if (tempPos.validPosition()){
+                if (gameBoard.getPieceInPosition(tempPos) == null){
+                    returnArray.add(tempPos);
                 }
-
-                Piece targetPiece = board.getPieceAt(newRow, newCol);
-                if (targetPiece == null) {
-                    // Empty square, add to possible moves
-                    char file = (char) ('A' + newCol); // Convert column index to letter (A-H)
-                    int rank = 8 - newRow; // Convert row index to rank (1-8)
-                    possibleMoves.add("" + file + rank); // Add position in chess notation
-                } else {
-                    // If there is a piece, check for capture opportunity
-                    if (!targetPiece.getColor().equals(this.color)) {
-                        char file = (char) ('A' + newCol); // Convert column index to letter (A-H)
-                        int rank = 8 - newRow; // Convert row index to rank (1-8)
-                        possibleMoves.add("" + file + rank); // Capture position
-                    }
-                    break; // Can't move past pieces
+                else if (Objects.equals(gameBoard.getPieceInPosition(tempPos).getColor(), this.color)){
+                    reachedFriendly = true;
+                }
+                else{
+                    reachedEnemy = true;
+                    returnArray.add(tempPos);
                 }
             }
+            else{
+                reachedBorder = true;
+            }
+            numSpaces++;
         }
-        return possibleMoves;
+
+        reachedBorder = false; reachedFriendly = false; reachedEnemy = false; numSpaces = 1;
+
+        while(!reachedBorder && !reachedFriendly && !reachedEnemy){
+            tempPos = currentPos.getPositionRightOfCurrent(numSpaces);
+            if (tempPos.validPosition()){
+                if (gameBoard.getPieceInPosition(tempPos) == null){
+                    returnArray.add(tempPos);
+                }
+                else if (Objects.equals(gameBoard.getPieceInPosition(tempPos).getColor(), this.color)){
+                    reachedFriendly = true;
+                }
+                else{
+                    reachedEnemy = true;
+                    returnArray.add(tempPos);
+                }
+            }
+            else{
+                reachedBorder = true;
+            }
+            numSpaces++;
+        }
+
+        reachedBorder = false; reachedFriendly = false; reachedEnemy = false; numSpaces = 1;
+
+        while(!reachedBorder && !reachedFriendly && !reachedEnemy){
+            tempPos = currentPos.getPositionBelowCurrent(numSpaces);
+            if (tempPos.validPosition()){
+                if (gameBoard.getPieceInPosition(tempPos) == null){
+                    returnArray.add(tempPos);
+                }
+                else if (Objects.equals(gameBoard.getPieceInPosition(tempPos).getColor(), this.color)){
+                    reachedFriendly = true;
+                }
+                else{
+                    reachedEnemy = true;
+                    returnArray.add(tempPos);
+                }
+            }
+            else{
+                reachedBorder = true;
+            }
+            numSpaces++;
+        }
+
+        reachedBorder = false; reachedFriendly = false; reachedEnemy = false; numSpaces = 1;
+
+        while(!reachedBorder && !reachedFriendly && !reachedEnemy){
+            tempPos = currentPos.getPositionLeftOfCurrent(numSpaces);
+            if (tempPos.validPosition()){
+                if (gameBoard.getPieceInPosition(tempPos) == null){
+                    returnArray.add(tempPos);
+                }
+                else if (Objects.equals(gameBoard.getPieceInPosition(tempPos).getColor(), this.color)){
+                    reachedFriendly = true;
+                }
+                else{
+                    reachedEnemy = true;
+                    returnArray.add(tempPos);
+                }
+            }
+            else{
+                reachedBorder = true;
+            }
+            numSpaces++;
+        }
+
+
+        return returnArray;
     }
 
-
+    public String toString(){
+        return color.charAt(0) + "R";  // if white... returns wR
+    }
 }
