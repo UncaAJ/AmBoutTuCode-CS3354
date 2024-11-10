@@ -6,7 +6,6 @@ import javax.swing.*;
 import java.awt.*;
 import Board.Board;
 import Pieces.Piece;
-import Utils.Position.Position;
 
 public class JavaSwingChessGame {
 
