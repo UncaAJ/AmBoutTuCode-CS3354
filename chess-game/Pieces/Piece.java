@@ -2,7 +2,7 @@ package Pieces;
 
 import java.util.List;
 
-import Utils.Position.Position;
+import Utils.Position;
 import Board.Board;
 
 /**
