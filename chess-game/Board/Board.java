@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.Objects;
 import Pieces.*;
 import Utils.Player;
-import Utils.Position.Position;
+import Utils.Position;
 
 /**
  * The Board class initializes the pieces and the logic for the chess game.
@@ -141,10 +141,10 @@ public class Board {
     /**
      * Finds the position of the king for the specified color on the board.
      * This method searches the board for the king piece of the given color
-     * and returns its position as a {@link Position} object.
+     * and returns its position as a {@link Positions} object.
      *
      * @param colorOfKing The color of the king to find ("white" or "black").
-     * @return The position of the king as a {@link Position} object.
+     * @return The position of the king as a {@link Positions} object.
      */
     private Position kingPosition(String colorOfKing){
         Position returnPosition = new Position(-1, -1);
@@ -274,7 +274,7 @@ public class Board {
     /**
      * Retrieves the piece at the specified position on the board.
      *
-     * @param position The {@link Position} object representing the position on the board.
+     * @param position The {@link Positions} object representing the position on the board.
      * @return The {@link Piece} located at the given position, or {@code null} if no piece is present.
      */
     public Piece getPieceInPosition(Position position){
