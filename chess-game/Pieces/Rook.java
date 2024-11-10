@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.Objects;
 
 import Board.Board;
-import Utils.Position.Position;
+import Utils.Position;
 
 /**
  * The {@code Rook} class represents a rook chess piece. It extends the {@code Piece} class
