@@ -2,30 +2,17 @@ package Utils;
 
 import java.util.Objects;
 
-/**
- * Represents a position on a chessboard with row and column coordinates.
- * Provides methods for creating positions, adjusting them, and converting to and from chess notation.
- */
 public class Position {
     private int x;
     private int y;
 
-    /**
-     * Constructs a Position object using row and column numbers.
-     *
-     * @param rowNum The row number (0-based).
-     * @param colNum The column number (0-based).
-     */
+    // Constructor for row and column numbers
     public Position(int rowNum, int colNum){
         this.x = rowNum;
         this.y = colNum;
     }
 
-    /**
-     * Constructs a Position object from a chess notation string (e.g., "e2").
-     *
-     * @param stringPosition The chess position in notation format.
-     */
+    // Constructor for chess notation (e.g., "e2")
     public Position(String stringPosition){
         int rowNum;
         int colNum;
@@ -57,90 +44,48 @@ public class Position {
         this.y = colNum;
     }
 
-    /**
-     * Sets the position using row and column numbers.
-     *
-     * @param x The row number (0-based).
-     * @param y The column number (0-based).
-     */
+    // Set the position using row and column numbers
     public void setPosition(int x, int y){
         this.x = x;
         this.y = y;
     }
 
-    /**
-     * Checks if the position is valid on an 8x8 chessboard.
-     *
-     * @return True if the position is within the board limits; false otherwise.
-     */
+    // Check if the position is valid (within board limits)
     public boolean validPosition(){
         return (this.x >= 0 && this.x < 8 && this.y >= 0 && this.y < 8);
     }
 
-    /**
-     * Gets the position below the current position by a specified number of spaces.
-     *
-     * @param numSpaces The number of spaces to move downward.
-     * @return A new Position object below the current position.
-     */
+    // Get position below the current position by numSpaces
     public Position getPositionBelowCurrent(int numSpaces){
         return new Position(x + numSpaces, y);
     }
 
-    /**
-     * Gets the position above the current position by a specified number of spaces.
-     *
-     * @param numSpaces The number of spaces to move upward.
-     * @return A new Position object above the current position.
-     */
+    // Get position above the current position by numSpaces
     public Position getPositionAboveCurrent(int numSpaces){
         return new Position(x - numSpaces, y);
     }
 
-    /**
-     * Gets the position to the left of the current position by a specified number of spaces.
-     *
-     * @param numSpaces The number of spaces to move left.
-     * @return A new Position object to the left of the current position.
-     */
+    // Get position to the left of the current position by numSpaces
     public Position getPositionLeftOfCurrent(int numSpaces){
         return new Position(x, y - numSpaces);
     }
 
-    /**
-     * Gets the position to the right of the current position by a specified number of spaces.
-     *
-     * @param numSpaces The number of spaces to move right.
-     * @return A new Position object to the right of the current position.
-     */
+    // Get position to the right of the current position by numSpaces
     public Position getPositionRightOfCurrent(int numSpaces){
         return new Position(x, y + numSpaces);
     }
 
-    /**
-     * Gets the row number (0-based).
-     *
-     * @return The row number.
-     */
+    // Get row number (0-based)
     public int getRowNum(){
         return this.x;
     }
 
-    /**
-     * Gets the column number (0-based).
-     *
-     * @return The column number.
-     */
+    // Get column number (0-based)
     public int getColNum(){
         return this.y;
     }
 
-    /**
-     * Checks if this position is equal to another object.
-     *
-     * @param obj The object to compare with.
-     * @return True if the positions are equal; false otherwise.
-     */
+    // Override equals method to compare positions
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;
@@ -149,22 +94,13 @@ public class Position {
         return x == position.x && y == position.y;
     }
 
-    /**
-     * Generates a hash code for this position to maintain consistency with equals.
-     *
-     * @return The hash code for this position.
-     */
+    // Override hashCode method to maintain consistency with equals
     @Override
     public int hashCode() {
         return Objects.hash(x, y);
     }
 
-    /**
-     * Converts the position to chess notation (e.g., "e2").
-     *
-     * @return The position in chess notation.
-     */
-    @Override
+    // Convert position to chess notation (e.g., "e2")
     public String toString(){
         String[] columns = {"a", "b", "c", "d", "e", "f", "g", "h"};
         return columns[this.y] + (this.x + 1);
