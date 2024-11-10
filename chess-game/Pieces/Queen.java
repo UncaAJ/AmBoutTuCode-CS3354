@@ -2,7 +2,7 @@ package Pieces;
 
 import java.util.List;
 import Board.Board;
-import Utils.Position.Position;
+import Utils.Position;
 
 /**
  * The {@code Queen} class represents a queen chess piece. It extends the {@code Piece} class
