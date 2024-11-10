@@ -6,6 +6,7 @@ import javax.swing.*;
 import java.awt.*;
 import Board.Board;
 import Pieces.Piece;
+import Utils.Position;
 
 public class JavaSwingChessGame {
 
@@ -17,6 +18,7 @@ public class JavaSwingChessGame {
     private final Player whitePlayer;
     private final Player blackPlayer;
     private Player currentPlayer;
+    private Player nextPlayer;
     private static final int ROWS = 8;
     private static final int COLS = 8;
     private final JPanel[][] gameBoardSquares = new JPanel[ROWS][COLS];
@@ -46,9 +48,14 @@ public class JavaSwingChessGame {
      */
     public JavaSwingChessGame() {
         gameBoard = new Board();
-        whitePlayer = new Player("white", gameBoard);
-        blackPlayer = new Player("black", gameBoard);
+        whitePlayer = new Player("White", gameBoard);
+        blackPlayer = new Player("Black", gameBoard);
         currentPlayer = whitePlayer;
+        if (currentPlayer == whitePlayer) {
+            nextPlayer = blackPlayer;
+        }
+        else
+            nextPlayer = whitePlayer;
 
         mainFrame = createMainFrame();
         JPanel boardPanel = createBoardPanel();
@@ -126,7 +133,7 @@ public class JavaSwingChessGame {
      */
     private JPanel createTopPanel() {
         JPanel topPanel = new JPanel();
-        top_text = new JLabel(currentPlayer.getColor() + " turn!");
+        top_text = new JLabel(currentPlayer.getColor() + "'s turn!");
         topPanel.add(top_text);
         return topPanel;
     }
@@ -257,24 +264,31 @@ public class JavaSwingChessGame {
                     blinkTimer = null;
                 }
 
+                // Move the piece
                 gameBoard.movePiece(oldPos.toString(), newPos.toString());
                 String gamePiece = ((JLabel) selectedPanel.getComponent(0)).getText();
-
                 ((JLabel) selectedPanel.getComponent(0)).setText("");
                 ((JLabel) clickedPanel.getComponent(0)).setText(gamePiece);
                 adjustPieceLabel((JLabel) clickedPanel.getComponent(0));
 
+                // Pawn promotion
                 if (gameBoard.pawnPromotion(selectedPiece)) {
                     previousPiece = selectedPiece;
                     makeFrameVisible(pawnPromotionFrame);
                 }
 
+                // Checkmate detection
+                String checkmate_text = "Checkmate! " + currentPlayer.getColor() + " WINS!!!";
+                switchPlayer();
+
+                //Output to top Panel
                 if (gameBoard.inCheckMate(currentPlayer.getColor())) {
-                    top_text.setText("CheckMate! " + currentPlayer.getColor() + " WINS!!!");
-                    restartGame();
-                } else {
-                    switchPlayer();
-                    top_text.setText(currentPlayer.getColor() + " turn!");
+                    top_text.setText(checkmate_text);
+                    declareWinner();
+                    System.exit(0);
+                }
+                else {
+                    top_text.setText(currentPlayer.getColor() + "'s turn!");
                 }
             }
 
@@ -302,40 +316,13 @@ public class JavaSwingChessGame {
     }
 
     /**
-     * Resets the game board to its initial state, repositions all pieces, and updates
-     * the UI to reflect the changes. It also sets the current player to white and prepares
-     * the board squares for interaction by adding mouse listeners to each square.
+     * Displays a JDialog window declaring a winner to the game.
      */
-    private void restartGame() {
-        gameBoard.resetBoard();
-        whitePlayer.getAvailablePieces(gameBoard);
-        blackPlayer.getAvailablePieces(gameBoard);
-        currentPlayer = whitePlayer;
-
-        for (int i = 0; i < ROWS; i++) {
-            for (int j = 0; j < COLS; j++) {
-                gameBoardSquares[i][j].setBackground((i + j) % 2 == 0 ? lightColor : darkColor);
-                gameBoardSquares[i][j].setBorder(BorderFactory.createLineBorder(Color.BLACK));
-
-                JLabel label = (JLabel) gameBoardSquares[i][j].getComponent(0);
-                label.setText(getPieceUnicode(i, j));
-            }
-        }
-
-        top_text.setText(currentPlayer.getColor() + " turn!");
-
-        for (int i = 0; i < ROWS; i++) {
-            for (int j = 0; j < COLS; j++) {
-                final int finalI = i;
-                final int finalJ = j;
-                gameBoardSquares[i][j].addMouseListener(new MouseAdapter() {
-                    @Override
-                    public void mouseClicked(MouseEvent e) {
-                        handleMouseClick(finalI, finalJ, gameBoardSquares[finalI][finalJ]);
-                    }
-                });
-            }
-        }
+    private void declareWinner() {
+        JOptionPane.showMessageDialog(mainFrame,
+                "Checkmate! " + nextPlayer.getColor() + " WINS!!!",
+                "Checkmate!",
+                JOptionPane.PLAIN_MESSAGE);
     }
 
     /**
@@ -371,10 +358,10 @@ public class JavaSwingChessGame {
      */
     private String convertPieceToUnicode(String choice, String color) {
         return switch (choice) {
-            case "Queen" -> color.equals("white") ? UNICODE_PIECES[1] : UNICODE_PIECES[7];
-            case "Rook" -> color.equals("white") ? UNICODE_PIECES[2] : UNICODE_PIECES[8];
-            case "Bishop" -> color.equals("white") ? UNICODE_PIECES[3] : UNICODE_PIECES[9];
-            case "Knight" -> color.equals("white") ? UNICODE_PIECES[4] : UNICODE_PIECES[10];
+            case "Queen" -> color.equals("White") ? UNICODE_PIECES[1] : UNICODE_PIECES[7];
+            case "Rook" -> color.equals("White") ? UNICODE_PIECES[2] : UNICODE_PIECES[8];
+            case "Bishop" -> color.equals("White") ? UNICODE_PIECES[3] : UNICODE_PIECES[9];
+            case "Knight" -> color.equals("White") ? UNICODE_PIECES[4] : UNICODE_PIECES[10];
             default -> "";
         };
     }
@@ -399,12 +386,12 @@ public class JavaSwingChessGame {
         Piece piece = gameBoard.getPieceInPosition(row, col);
         if (piece != null) {
             return switch (piece.getClass().getSimpleName()) {
-                case "King" -> piece.getColor().equals("white") ? UNICODE_PIECES[0] : UNICODE_PIECES[6];
-                case "Queen" -> piece.getColor().equals("white") ? UNICODE_PIECES[1] : UNICODE_PIECES[7];
-                case "Rook" -> piece.getColor().equals("white") ? UNICODE_PIECES[2] : UNICODE_PIECES[8];
-                case "Bishop" -> piece.getColor().equals("white") ? UNICODE_PIECES[3] : UNICODE_PIECES[9];
-                case "Knight" -> piece.getColor().equals("white") ? UNICODE_PIECES[4] : UNICODE_PIECES[10];
-                case "Pawn" -> piece.getColor().equals("white") ? UNICODE_PIECES[5] : UNICODE_PIECES[11];
+                case "King" -> piece.getColor().equals("White") ? UNICODE_PIECES[0] : UNICODE_PIECES[6];
+                case "Queen" -> piece.getColor().equals("White") ? UNICODE_PIECES[1] : UNICODE_PIECES[7];
+                case "Rook" -> piece.getColor().equals("White") ? UNICODE_PIECES[2] : UNICODE_PIECES[8];
+                case "Bishop" -> piece.getColor().equals("White") ? UNICODE_PIECES[3] : UNICODE_PIECES[9];
+                case "Knight" -> piece.getColor().equals("White") ? UNICODE_PIECES[4] : UNICODE_PIECES[10];
+                case "Pawn" -> piece.getColor().equals("White") ? UNICODE_PIECES[5] : UNICODE_PIECES[11];
                 default -> "";
             };
         } else {
