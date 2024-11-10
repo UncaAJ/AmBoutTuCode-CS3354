@@ -36,38 +36,38 @@ public class Board {
         }
 
         for(int x=0; x<8; x++){
-            board[1][x] = new Pawn("white", 1, x);
+            board[1][x] = new Pawn("White", 1, x);
         }
 
         for(int x=0; x<8; x++){
-            board[6][x] = new Pawn("black", 6, x);
+            board[6][x] = new Pawn("Black", 6, x);
         }
 
         //Rooks
-        board[0][0] = new Rook("white", 0, 0);
-        board[0][7] = new Rook("white", 0, 7);
-        board[7][7] = new Rook("black", 7, 7);
-        board[7][0] = new Rook("black", 7, 0);
+        board[0][0] = new Rook("White", 0, 0);
+        board[0][7] = new Rook("White", 0, 7);
+        board[7][7] = new Rook("Black", 7, 7);
+        board[7][0] = new Rook("Black", 7, 0);
 
         //Knights
-        board[0][1] = new Knight("white", 0, 1);
-        board[0][6] = new Knight("white", 0, 6);
-        board[7][6] = new Knight("black", 7, 6);
-        board[7][1] = new Knight("black", 7, 1);
+        board[0][1] = new Knight("White", 0, 1);
+        board[0][6] = new Knight("White", 0, 6);
+        board[7][6] = new Knight("Black", 7, 6);
+        board[7][1] = new Knight("Black", 7, 1);
 
         //Bishops
-        board[0][2] = new Bishop("white", 0, 2);
-        board[0][5] = new Bishop("white", 0, 5);
-        board[7][2] = new Bishop("black", 7, 2);
-        board[7][5] = new Bishop("black", 7, 5);
+        board[0][2] = new Bishop("White", 0, 2);
+        board[0][5] = new Bishop("White", 0, 5);
+        board[7][2] = new Bishop("Black", 7, 2);
+        board[7][5] = new Bishop("Black", 7, 5);
 
         //Queens
-        board[0][3] = new Queen("white", 0, 3);
-        board[7][3] = new Queen("black", 7, 3);
+        board[0][3] = new Queen("White", 0, 3);
+        board[7][3] = new Queen("Black", 7, 3);
 
         //Kings
-        board[0][4] = new King("white", 0, 4);
-        board[7][4] = new King("black", 7, 4);
+        board[0][4] = new King("White", 0, 4);
+        board[7][4] = new King("Black", 7, 4);
     }
 
     /**
@@ -122,7 +122,7 @@ public class Board {
      */
     private Boolean inCheck(String colorOfPlayer){
         Position kingPosition = kingPosition(colorOfPlayer);
-        String enemyColor = (colorOfPlayer.equals("white")) ? "black" : "white";
+        String enemyColor = (colorOfPlayer.equals("White")) ? "Black" : "White";
         for (int i = 0; i < 8; i++){
             for (int j = 0; j < 8; j++){
                 if (board[i][j] != null && board[i][j].getColor().equals(enemyColor)){
@@ -141,10 +141,10 @@ public class Board {
     /**
      * Finds the position of the king for the specified color on the board.
      * This method searches the board for the king piece of the given color
-     * and returns its position as a {@link Positions} object.
+     * and returns its position as a {@link Position} object.
      *
      * @param colorOfKing The color of the king to find ("white" or "black").
-     * @return The position of the king as a {@link Positions} object.
+     * @return The position of the king as a {@link Position} object.
      */
     private Position kingPosition(String colorOfKing){
         Position returnPosition = new Position(-1, -1);
@@ -193,8 +193,8 @@ public class Board {
      * @return {@code true} if the piece is a pawn and has reached the promotion rank, {@code false} otherwise.
      */
     public Boolean pawnPromotion(Piece piece){
-        return piece instanceof Pawn && ((piece.getColor().equals("white") && piece.getPosition().getRowNum() == 7)
-                || (piece.getColor().equals("black") && piece.getPosition().getRowNum() == 0));
+        return piece instanceof Pawn && ((piece.getColor().equals("White") && piece.getPosition().getRowNum() == 7)
+                || (piece.getColor().equals("Black") && piece.getPosition().getRowNum() == 0));
     }
 
     /**
@@ -274,7 +274,7 @@ public class Board {
     /**
      * Retrieves the piece at the specified position on the board.
      *
-     * @param position The {@link Positions} object representing the position on the board.
+     * @param position The {@link Position} object representing the position on the board.
      * @return The {@link Piece} located at the given position, or {@code null} if no piece is present.
      */
     public Piece getPieceInPosition(Position position){
