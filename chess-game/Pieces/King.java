@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import Board.Board;
-import Utils.Position.Position;
+import Utils.Position;
 
 /**
  * The {@code King} class represents a king chess piece. It extends the {@code Piece} class
