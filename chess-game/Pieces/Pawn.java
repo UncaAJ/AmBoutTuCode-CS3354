@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-import Utils.Position.Position;
+import Utils.Position;
 import Board.Board;
 
 /**
@@ -45,7 +45,7 @@ public class Pawn extends Piece {
         Position currentPos = this.position;
         Position tempPos;
 
-        if(Objects.equals(this.color, "white")){
+        if(Objects.equals(this.color, "White")){
             tempPos = currentPos.getPositionBelowCurrent(1); // 1 space ahead
             if (tempPos.validPosition()){
                 if (gameBoard.getPieceInPosition(tempPos) == null){
