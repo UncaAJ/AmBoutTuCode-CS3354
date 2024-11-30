@@ -1,5 +1,7 @@
 Team name: AmBoutTuCode
+
 Team Members: AJ, Ricky, Maya
+
 Sem/course: CS3354-006 Fall 2024
 
 GUI chessgame interface: ![Screenshots of Chess Game Interface](https://git.txstate.edu/sas458/AmBoutTuCode-CS3354/assets/4145/44d6fb83-cbcc-4850-a652-e8aa4bd94024)
