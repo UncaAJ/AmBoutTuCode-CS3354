@@ -6,7 +6,8 @@ Sem/course: CS3354-006 Fall 2024
 
 GUI chessgame interface: ![Screenshots of Chess Game Interface](https://git.txstate.edu/sas458/AmBoutTuCode-CS3354/assets/4145/44d6fb83-cbcc-4850-a652-e8aa4bd94024)
 
-Class diagram: (not done yet)
+Class diagram: ![UML Class Diagram detailing each class in the project](https://git.txstate.edu/sas458/AmBoutTuCode-CS3354/assets/4138/e4b2e470-4a1a-4ebf-a9ec-94dd7bcaab1d)
+
 
 How to Run the Chess Game: 
 1. Open the project in your IDE (e.g., IntelliJ IDEA, Eclipse, or similar).
